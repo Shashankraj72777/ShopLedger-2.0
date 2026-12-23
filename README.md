@@ -1,6 +1,6 @@
 # ShopLedger 2.0
 
-[Launch the demo](https://shashankraj72777.github.io/ShopLedger-2.0/) · [Codex evidence](EVIDENCE.md) · [Tests](tests/core.test.mjs) · [Checks](https://github.com/Shashankraj72777/ShopLedger-2.0/actions/workflows/checks.yml)
+[Launch the demo](https://shashankraj72777.github.io/ShopLedger-2.0/) · [Release v2.0.0](https://github.com/Shashankraj72777/ShopLedger-2.0/releases/tag/v2.0.0) · [Codex evidence](EVIDENCE.md) · [Tests](tests/core.test.mjs) · [Checks](https://github.com/Shashankraj72777/ShopLedger-2.0/actions/workflows/checks.yml)
 
 **What should a grocer buy with ₹3,000?** ShopLedger 2.0 ranks products by how soon they could sell out, fits whole units into a supplier budget and shows which shortages remain. Sales, costs, collections and restocking all feed the same fictional store.
 
