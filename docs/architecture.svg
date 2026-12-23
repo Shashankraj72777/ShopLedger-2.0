@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="348" viewBox="0 0 960 348" font-family="system-ui,sans-serif" font-size="15" fill="#143e38" role="img" aria-labelledby="title desc">
+<title id="title">ShopLedger 2.0 browser architecture</title>
+<desc id="desc">The browser UI applies transactions to the ledger. Saved snapshots support reports and receipts. The buying plan uses seven days of sales and the current stock.</desc>
+<rect width="960" height="348" rx="18" fill="#f4f8f6"/>
+<text x="30" y="42" font-weight="bold" font-size="22">One browser, one fictional shop</text>
+<g fill="#fff" stroke="#bed7cd">
+<rect x="30" y="70" width="244" height="90" rx="10"/>
+<rect x="354" y="70" width="250" height="90" rx="10" fill="#10483f"/>
+<rect x="683" y="70" width="247" height="90" rx="10"/>
+<rect x="30" y="222" width="244" height="94" rx="10"/>
+<rect x="354" y="222" width="250" height="94" rx="10"/>
+<rect x="683" y="222" width="247" height="94" rx="10"/>
+</g>
+<g text-anchor="middle"><g font-weight="bold" font-size="17">
+<text x="152" y="105">src/app.mjs</text><text x="479" y="105" fill="white">src/core.mjs</text><text x="806" y="105">Shop snapshot</text>
+<text x="152" y="258">Receipts and reports</text><text x="479" y="258">Buying plan</text><text x="806" y="258">src/sample.mjs</text></g>
+<text x="152" y="135">Input and display</text><text x="479" y="135" fill="#dcffb2">Validate, price and record</text><text x="806" y="135">localStorage via app.mjs</text>
+<text x="152" y="287">Print and CSV</text><text x="479" y="287">Demand, cover and budget</text><text x="806" y="287">Initial state and reset</text>
+</g>
+<g fill="none" stroke="#19755f" stroke-width="2.5" stroke-linejoin="round">
+<path d="M274 115H352l-8 -6m8 6-8 6M604 115H681l-8 -6m8 6-8 6M152 160v60l-6 -8m6 8 6-8M479 160v60l-6 -8m6 8 6-8M806 222v-60l-6 8m6-8 6 8"/>
+</g></svg>
