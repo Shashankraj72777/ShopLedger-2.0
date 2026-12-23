@@ -1,0 +1,24 @@
+name: ShopLedger 2.0 checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test
+      - name: Check browser modules and local server
+        run: |
+          for file in src/*.mjs server.mjs; do node --check "$file"; done
+          node server.mjs &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:4173/ | grep 'ShopLedger'
+          curl -fsS http://127.0.0.1:4173/src/app.mjs >/dev/null
