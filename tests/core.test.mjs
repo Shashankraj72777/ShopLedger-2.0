@@ -53,3 +53,33 @@ test('generated history balances and never recommends overspending',()=>{
  for(const cap of [1,15000,300000,900000])assert.ok(plan(s,cap).spend<=cap)
  assert.ok(plan(s,300000).spend>0)
 })
+
+test('delivery records the actual units and preserves the unused supplier budget across reloads',()=>{
+ const s=state();apply(s,{kind:'sale',basket:{1:5,2:6}})
+ const delivery=apply(s,{kind:'receive',budget:13000})
+ assert.deepEqual(delivery.units,[{id:1,qty:2}])
+ assert.equal(JSON.parse(JSON.stringify(s)).budget,1000)
+ assert.equal(delivery.amount,12000)
+})
+test('credit is overdue on day 14 and oldest bills clear first',()=>{
+ const s=state()
+ apply(s,{kind:'sale',basket:{1:1},account:1},day(-14))
+ apply(s,{kind:'sale',basket:{1:1},account:1},day(-1))
+ assert.equal(balances(s)[0].overdue,true)
+ apply(s,{kind:'payment',account:1,amount:10500})
+ assert.equal(balances(s)[0].oldest,day(-1))
+ assert.equal(balances(s)[0].overdue,false)
+})
+test('round half paise up, handle a free sale and allow the last unit',()=>{
+ const one=[{id:1,name:'Test',price:105,cost:50,rate:10,stock:1}]
+ assert.equal(bill(one,{1:1}).tax,11)
+ assert.equal(bill(one,{1:1},100).due,0)
+})
+test('seeded sales and post-delivery plans stay within stock limits',()=>{
+ const s=sample()
+ const p=plan(s,100000000)
+ assert.ok(p.rows.every(x=>x.buy===x.gap))
+ apply(s,{kind:'receive',budget:100000000})
+ assert.equal(plan(s,100000000).rows.length,0)
+ assert.throws(()=>apply(s,{kind:'receive',budget:100000000}))
+})
